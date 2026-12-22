@@ -109,7 +109,7 @@ final class Translator
         ) {
             // Prefer the local name over the node name to avoid using upper
             // case naming when translating html documents (see innmind/html)
-            $name = (string) ($node->localName ?? $node->nodeName);
+            $name = $node->localName ?? $node->nodeName;
 
             /**
              * @psalm-suppress ImpureFunctionCall
@@ -222,15 +222,11 @@ final class Translator
     {
         /** @var Sequence<Attribute> */
         $attributes = Sequence::of();
-        $attrs = [];
-
-        if ($element->attributes instanceof \Dom\NamedNodeMap) {
-            /**
-             * @psalm-suppress ImpureFunctionCall
-             * @psalm-suppress ImpureMethodCall
-             */
-            $attrs = \iterator_to_array($element->attributes);
-        }
+        /**
+         * @psalm-suppress ImpureFunctionCall
+         * @psalm-suppress ImpureMethodCall
+         */
+        $attrs = \iterator_to_array($element->attributes);
 
         return Sequence::of(...\array_values($attrs))
             ->keep(Instance::of(\Dom\Attr::class))

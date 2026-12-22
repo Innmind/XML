@@ -32,6 +32,10 @@ final class Reader
         }
 
         try {
+            /**
+             * @psalm-suppress ImpureMethodCall
+             * @psalm-suppress XmlExternalEntity todo add config to disable this
+             */
             $xml = \Dom\XMLDocument::createFromString(
                 $content,
                 \LIBXML_ERR_ERROR | \LIBXML_NOWARNING | \LIBXML_NOERROR,
